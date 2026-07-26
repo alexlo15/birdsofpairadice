@@ -1,0 +1,86 @@
+{
+  "site": {
+    "domain": "birdsofpairadice.com",
+    "portfolioUrl": "https://alex-lo.com",
+    "githubUrl": "https://github.com/alexlo15",
+    "author": "Alex Lo"
+  },
+  "footer": {
+    "built": "Thanks for making it to the bottom!",
+    "getStartedArcadeLink": "Jump in",
+    "portfolioLink": "Alex Lo",
+    "githubLink": "GitHub"
+  },
+  "nav": {
+    "backHome": "← Home",
+    "backPortfolio": "← Portfolio",
+    "backArcade": "← Arcade"
+  },
+  "gamecenter": {
+    "badge": "🕹️ Fantastic",
+    "title": "Birds of Pairadice",
+    "tagline": "Retro arcade games"
+  },
+  "games": {
+    "tictactoe": {
+      "title": "Tic-Tac-Toe",
+      "headerSub": "Play against an unbeatable minimax AI",
+      "subtitle": "You are X · Computer is O",
+      "desc": "Play against an unbeatable minimax AI. Every possible future is calculated — can you force a draw?",
+      "cta": "Play Now",
+      "tag": "Strategy",
+      "emoji": "🎮",
+      "route": "/game"
+    },
+    "mtg": {
+      "title": "MTG Booster Simulator",
+      "headerSub": "Live card prices via Scryfall · Click any card to view on Scryfall",
+      "subtitle": "Booster Pack Simulator",
+      "desc": "Crack Eternal Masters, Double Masters 2022, and Final Fantasy collector packs. Live card images and prices via Scryfall.",
+      "cta": "Open Packs",
+      "tag": "Simulation",
+      "emoji": "🃏",
+      "route": "/mtg"
+    },
+    "rivals": {
+      "title": "Marvel Rivals",
+      "headerSub": "Profile Showcase",
+      "subtitle": "Marvel Rivals Showcase",
+      "desc": "Look up any player's profile. Explore their hero stats in a cinematic showcase with official art, role breakdowns, and KDA.",
+      "cta": "View Profile",
+      "tag": "Stats",
+      "emoji": "⚡",
+      "route": "/rivals"
+    },
+    "dodgeball": {
+      "title": "Dodgeball",
+      "headerSub": "Arcade survival with quick roguelike upgrades between waves",
+      "subtitle": "Dodgeball",
+      "desc": "Arcade survival with quick roguelike upgrades between waves. How long can you dodge?",
+      "cta": "Play Now",
+      "tag": "Arcade",
+      "emoji": "🏐",
+      "route": "/dodgeball"
+    },
+    "slimesports": {
+      "title": "Slime Sports",
+      "headerSub": "Soccer chaos or arcade basketball — one component, two modes",
+      "subtitle": "Slime Sports",
+      "desc": "One component, two modes: classic soccer chaos or arcade basketball. Pick your sport.",
+      "cta": "Play Now",
+      "tag": "Sports",
+      "emoji": "🟢",
+      "route": "/slimesports"
+    },
+    "arcade": {
+      "title": "The Arcade",
+      "headerSub": "Top-down arcade world · WASD to explore",
+      "subtitle": "The Arcade",
+      "desc": "A top-down world where arcade cabinets await. Walk up and press Enter to play.",
+      "cta": "Enter",
+      "tag": "World",
+      "emoji": "🕹️",
+      "route": "/arcade"
+    }
+  }
+}

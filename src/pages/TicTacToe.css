@@ -1,0 +1,149 @@
+.ttt-page {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--sans);
+  background: var(--bg);
+}
+
+.ttt-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 420px;
+  margin: auto;
+  padding: 2rem;
+  box-sizing: border-box;
+}
+
+/* ── Scoreboard ── */
+.scoreboard {
+  display: flex;
+  gap: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.9rem 1.5rem;
+  width: 100%;
+  justify-content: space-around;
+  box-sizing: border-box;
+}
+
+.score-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.score-label {
+  font-size: 0.75rem;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.score-value {
+  font-size: 1.8rem;
+  font-weight: 700;
+  font-family: var(--mono);
+  line-height: 1;
+}
+
+.wins   { color: #22c55e; }
+.losses { color: #ef4444; }
+.draws  { color: var(--text); }
+
+/* ── Status ── */
+.status {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text);
+  min-height: 1.5rem;
+  transition: color 0.2s;
+}
+
+.status-over {
+  color: var(--accent);
+  font-size: 1.1rem;
+}
+
+/* ── Board ── */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.cell {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: clamp(2rem, 8vw, 3rem);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  padding: 0;
+}
+
+.cell-hover:hover {
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
+}
+
+.cell-filled {
+  cursor: default;
+}
+
+.cell-win {
+  background: var(--accent-bg) !important;
+  border-color: var(--accent) !important;
+}
+
+.mark-x {
+  color: var(--accent);
+  animation: pop 0.15s ease;
+}
+
+.mark-o {
+  color: #f97316;
+  animation: pop 0.15s ease;
+}
+
+@keyframes pop {
+  from { transform: scale(0.4); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+/* ── Reset button ── */
+.reset-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.65rem 2rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: var(--sans);
+  transition: opacity 0.15s;
+}
+
+.reset-btn:hover {
+  opacity: 0.85;
+}
+
+@media (max-width: 480px) {
+  .ttt-page {
+    padding: 1.5rem 1rem;
+    align-items: flex-start;
+    padding-top: 2rem;
+  }
+}

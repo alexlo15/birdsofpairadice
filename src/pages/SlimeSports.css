@@ -1,0 +1,17 @@
+/* ── Page shell ──────────────────────────────────────────────────────────── */
+.slimesports-page {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(circle at top, #18253d 0%, #0a1020 55%, #05070d 100%);
+  color: #eef4ff;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.slimesports-shell {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.25rem 1.125rem 2.5rem;
+  width: 100%;
+  box-sizing: border-box;
+}

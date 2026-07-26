@@ -1,0 +1,17 @@
+/* ── Page shell ──────────────────────────────────────────────────────────── */
+.dodgeball-page {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(circle at top, #18253d 0%, #0a0f1c 55%, #05070f 100%);
+  color: #eef4ff;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.dodgeball-shell {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+  width: 100%;
+  box-sizing: border-box;
+}

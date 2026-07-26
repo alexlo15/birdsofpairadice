@@ -1,0 +1,210 @@
+/* ── Page shell ──────────────────────────────────────────────────────────── */
+.arcade-game-page {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: #06060e;
+  color: #dde0f0;
+  font-family: var(--sans);
+  overflow: hidden;
+}
+
+/* ── World container ─────────────────────────────────────────────────────── */
+.arcade-game-world {
+  flex: 1;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 2rem;
+  padding: 3rem 2rem;
+  min-height: calc(100svh - 56px);
+  align-items: center;
+  justify-items: center;
+}
+
+/* ── Floor grid ──────────────────────────────────────────────────────────── */
+.arcade-floor {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(100, 120, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(100, 120, 255, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+}
+
+/* Subtle radial glow in center */
+.arcade-floor::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(80, 60, 200, 0.12) 0%, transparent 70%);
+}
+
+/* ── Coming-soon overlay card ────────────────────────────────────────────── */
+.arcade-coming-soon {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.arcade-cs-card {
+  background: rgba(10, 10, 22, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  padding: 2.5rem 3rem;
+  max-width: 440px;
+  text-align: center;
+  backdrop-filter: blur(16px);
+  pointer-events: all;
+  box-shadow: 0 0 60px rgba(80, 60, 200, 0.2), 0 0 0 1px rgba(255,255,255,0.05);
+}
+
+.arcade-cs-icon {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.arcade-cs-card h2 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: #fff;
+  margin: 0 0 0.6rem;
+  background: linear-gradient(135deg, #fff 40%, #6ea8ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.arcade-cs-card p {
+  font-size: 0.875rem;
+  color: #7878a0;
+  line-height: 1.65;
+  margin: 0 0 1.5rem;
+}
+
+.arcade-cs-card kbd {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 4px;
+  padding: 0.1rem 0.4rem;
+  font-size: 0.8rem;
+  font-family: var(--mono);
+  color: #ccc;
+}
+
+.arcade-cs-games {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.arcade-cs-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #ccc;
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.arcade-cs-link:hover {
+  background: color-mix(in srgb, var(--cab-color) 18%, transparent);
+  border-color: color-mix(in srgb, var(--cab-color) 50%, transparent);
+  color: var(--cab-color);
+}
+
+.arcade-cs-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cab-color);
+  flex-shrink: 0;
+}
+
+/* ── Cabinet silhouettes ─────────────────────────────────────────────────── */
+.cabinet-silhouette {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  opacity: 0.25;
+  transition: opacity 0.2s, transform 0.2s;
+  filter: blur(1px);
+}
+.cabinet-silhouette:hover {
+  opacity: 0.55;
+  transform: scale(1.04);
+  filter: none;
+}
+
+.cabinet-body {
+  width: 56px;
+  height: 80px;
+  background: #1a1a2e;
+  border: 2px solid var(--cab-color);
+  border-radius: 6px 6px 3px 3px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+  padding: 6px;
+  box-sizing: border-box;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--cab-color) 30%, transparent);
+}
+
+.cabinet-screen {
+  width: 36px;
+  height: 28px;
+  background: color-mix(in srgb, var(--cab-color) 20%, #000);
+  border: 1px solid var(--cab-color);
+  border-radius: 3px;
+}
+
+.cabinet-controls {
+  width: 28px;
+  height: 12px;
+  background: #2a2a40;
+  border-radius: 2px;
+}
+
+.cabinet-label {
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--cab-color);
+  text-align: center;
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .arcade-game-world {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(4, auto);
+    padding: 2rem 1rem;
+    gap: 1.5rem;
+  }
+  .cabinet-silhouette {
+    grid-column: auto !important;
+    grid-row: auto !important;
+  }
+  .arcade-cs-card {
+    padding: 1.75rem 1.5rem;
+    margin: 1rem;
+  }
+}

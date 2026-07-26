@@ -1,0 +1,716 @@
+/* ── Page shell ─────────────────────────────────────────────────────────────*/
+.mtg-page {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: #0f0f13;
+  color: #e2e2e9;
+  font-family: var(--sans);
+}
+
+/* ── Main area ───────────────────────────────────────────────────────────── */
+.mtg-main {
+  flex: 1;
+  padding: 2.5rem 2rem;
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* ── Error ───────────────────────────────────────────────────────────────── */
+.mtg-error {
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #fca5a5;
+  border-radius: 8px;
+  padding: 0.8rem 1.2rem;
+  font-size: 0.875rem;
+  margin-bottom: 1.5rem;
+}
+
+/* ── Set Selection ───────────────────────────────────────────────────────── */
+.choose-prompt {
+  font-size: 1rem;
+  color: #888;
+  margin: 0 0 1.5rem;
+  text-align: center;
+}
+
+.set-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.set-card {
+  background: var(--bg);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  padding: 1.75rem;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.set-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+  opacity: 0.9;
+  z-index: 0;
+}
+
+.set-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.set-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.set-card-sub {
+  font-size: 0.75rem;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-family: var(--mono);
+}
+
+.set-card-name {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #f0f0f5;
+  margin: 0;
+  letter-spacing: -0.5px;
+  background: none;
+  -webkit-text-fill-color: unset;
+}
+
+.set-card-desc {
+  font-size: 0.85rem;
+  color: #999;
+  line-height: 1.5;
+  flex: 1;
+}
+
+.set-card-stats {
+  font-size: 0.75rem;
+  color: #666;
+  font-family: var(--mono);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding-top: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.set-card-cta {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  margin-top: 0.25rem;
+}
+
+/* ── Loading ─────────────────────────────────────────────────────────────── */
+.mtg-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  color: #888;
+  font-size: 0.95rem;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #2a2a35;
+  border-top-color: #8B5CF6;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-sub {
+  font-size: 0.8rem;
+  color: #555;
+}
+
+/* ── Pack meta ───────────────────────────────────────────────────────────── */
+.pack-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.pack-meta-left h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #f0f0f5;
+  margin: 0;
+  letter-spacing: -0.4px;
+  background: none;
+  -webkit-text-fill-color: unset;
+}
+
+.pack-meta-sub {
+  font-size: 0.8rem;
+  color: #666;
+  font-family: var(--mono);
+}
+
+.pack-value {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.1rem;
+}
+
+.pack-value-label {
+  font-size: 0.7rem;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.pack-value-amount {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--accent);
+  font-family: var(--mono);
+  letter-spacing: -1px;
+  line-height: 1;
+}
+
+/* ── Cards Grid ──────────────────────────────────────────────────────────── */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-bottom: 1.5rem;
+}
+
+/* MTG card aspect ratio is 63mm × 88mm ≈ 5:7 */
+.card-slot {
+  aspect-ratio: 5 / 7;
+  border-radius: 8px;
+  overflow: hidden;
+  display: block;
+  position: relative;
+  opacity: 0;
+  transform: scale(0.85) translateY(12px);
+  transition: opacity 0.35s ease, transform 0.35s ease, box-shadow 0.2s;
+  cursor: pointer;
+  text-decoration: none;
+  border: 2px solid transparent;
+}
+
+.card-slot.revealed {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.card-slot:hover {
+  transform: scale(1.05) translateY(-4px) !important;
+  z-index: 5;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+}
+
+.card-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 6px;
+}
+
+/* Rarity borders */
+.card-slot.rarity-mythic  { border-color: #F97316; }
+.card-slot.rarity-rare    { border-color: #F59E0B; }
+.card-slot.rarity-uncommon { border-color: #CBD5E1; }
+.card-slot.rarity-common  { border-color: #4B5563; }
+
+/* Foil shimmer */
+.card-slot.foil img {
+  position: relative;
+}
+
+.card-slot.foil::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.18) 50%,
+    transparent 70%
+  );
+  background-size: 200% 200%;
+  animation: foil-shimmer 2.5s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes foil-shimmer {
+  0%   { background-position: 200% 0%; }
+  100% { background-position: -200% 0%; }
+}
+
+/* Card badges */
+.card-badges {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0.3rem 0.4rem;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.75) 60%);
+  border-radius: 0 0 6px 6px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.card-slot:hover .card-badges {
+  opacity: 1;
+}
+
+.badge-foil {
+  font-size: 0.6rem;
+  background: linear-gradient(90deg, #a78bfa, #f9a8d4, #67e8f9, #a78bfa);
+  background-size: 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: foil-text 2s linear infinite;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+@keyframes foil-text {
+  0%   { background-position: 0%; }
+  100% { background-position: 200%; }
+}
+
+.badge-price {
+  font-size: 0.7rem;
+  color: #fff;
+  font-family: var(--mono);
+  font-weight: 600;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+}
+
+/* ── Actions ─────────────────────────────────────────────────────────────── */
+.pack-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.btn-another {
+  border: none;
+  color: #fff;
+  padding: 0.65rem 1.5rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--sans);
+  transition: opacity 0.15s, transform 0.1s;
+}
+
+.btn-another:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+.btn-change {
+  background: transparent;
+  border: 1px solid #2a2a35;
+  color: #888;
+  padding: 0.65rem 1.5rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  font-family: var(--sans);
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.btn-change:hover {
+  border-color: #555;
+  color: #ccc;
+}
+
+/* ── Rarity breakdown ────────────────────────────────────────────────────── */
+.rarity-breakdown {
+  border: 1px solid #2a2a35;
+  border-radius: 10px;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.rarity-breakdown h3 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #555;
+  margin: 0 0 0.5rem;
+  font-weight: 500;
+  background: none;
+  -webkit-text-fill-color: unset;
+}
+
+.rarity-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.rarity-label {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  width: 70px;
+  flex-shrink: 0;
+  font-weight: 600;
+}
+
+.rarity-label.rarity-mythic   { color: #F97316; }
+.rarity-label.rarity-rare     { color: #F59E0B; }
+.rarity-label.rarity-uncommon { color: #CBD5E1; }
+.rarity-label.rarity-common   { color: #6B7280; }
+
+.rarity-names {
+  flex: 1;
+  color: #888;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  line-height: 1.5;
+}
+
+.rarity-names span::after {
+  content: "·";
+  margin-left: 0.35rem;
+  color: #444;
+}
+
+.rarity-names span:last-child::after {
+  content: "";
+}
+
+.foil-name {
+  background: linear-gradient(90deg, #a78bfa, #f9a8d4, #67e8f9);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.rarity-subtotal {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: #aaa;
+  white-space: nowrap;
+}
+
+.session-stats {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #2a2a35;
+  font-size: 0.78rem;
+  color: #555;
+  font-family: var(--mono);
+}
+
+/* ── Feed link in header ─────────────────────────────────────────────────── */
+.mtg-feed-link {
+  margin-left: auto;
+  color: #888;
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid #2a2a35;
+  border-radius: 7px;
+  transition: color 0.15s, border-color 0.15s;
+}
+.mtg-feed-link:hover {
+  color: #e2e2e9;
+  border-color: #555;
+}
+
+/* ── Global Stats Bar ────────────────────────────────────────────────────── */
+.global-stats-bar {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  overflow-x: auto;
+  padding: 0.65rem 2rem;
+  background: #13131a;
+  border-bottom: 1px solid #2a2a35;
+  font-size: 0.78rem;
+  scrollbar-width: none;
+}
+.global-stats-bar::-webkit-scrollbar { display: none; }
+
+.gs-item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  white-space: nowrap;
+  padding: 0 0.75rem;
+}
+.gs-num {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: #c4b5fd;
+  font-size: 0.85rem;
+}
+.gs-label {
+  color: #555;
+}
+.gs-divider {
+  width: 1px;
+  height: 14px;
+  background: #2a2a35;
+  flex-shrink: 0;
+}
+.gs-best {
+  gap: 0.3rem;
+}
+.gs-best-label {
+  color: #555;
+}
+.gs-best-card {
+  color: #a78bfa;
+  font-weight: 600;
+}
+.gs-best-price {
+  font-family: var(--mono);
+  color: #F59E0B;
+  font-size: 0.78rem;
+}
+
+/* ── Share button ────────────────────────────────────────────────────────── */
+.btn-share {
+  background: transparent;
+  border: 1px solid #3a3a50;
+  color: #a78bfa;
+  padding: 0.65rem 1.5rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  font-family: var(--sans);
+  font-weight: 500;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+.btn-share:hover {
+  border-color: #a78bfa;
+  background: rgba(167, 139, 250, 0.08);
+}
+
+/* ── Share toast ─────────────────────────────────────────────────────────── */
+.share-toast {
+  background: rgba(52, 211, 153, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.3);
+  color: #6ee7b7;
+  border-radius: 8px;
+  padding: 0.7rem 1.1rem;
+  font-size: 0.875rem;
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.share-toast-link {
+  color: #6ee7b7;
+  font-weight: 600;
+  text-decoration: underline;
+  margin-left: auto;
+}
+
+/* ── Share modal overlay ─────────────────────────────────────────────────── */
+.share-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.share-modal {
+  background: #1a1a24;
+  border: 1px solid #2a2a35;
+  border-radius: 16px;
+  padding: 1.75rem;
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.share-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.share-modal-header h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #f0f0f5;
+  margin: 0;
+  background: none;
+  -webkit-text-fill-color: unset;
+}
+.share-close {
+  background: none;
+  border: none;
+  color: #555;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  border-radius: 5px;
+  font-family: var(--sans);
+  transition: color 0.15s;
+}
+.share-close:hover { color: #aaa; }
+
+.share-set-badge {
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-family: var(--mono);
+}
+
+.share-top-cards {
+  display: flex;
+  gap: 0.5rem;
+}
+.share-thumb {
+  flex: 1;
+  aspect-ratio: 5 / 7;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 2px solid transparent;
+}
+.share-thumb.rarity-mythic  { border-color: #F97316; }
+.share-thumb.rarity-rare    { border-color: #F59E0B; }
+.share-thumb.rarity-uncommon { border-color: #CBD5E1; }
+.share-thumb.rarity-common  { border-color: #4B5563; }
+.share-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.share-thumb.foil {
+  position: relative;
+}
+.share-thumb.foil::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.15) 50%, transparent 70%);
+  background-size: 200% 200%;
+  animation: foil-shimmer 2.5s linear infinite;
+  pointer-events: none;
+}
+
+.share-input {
+  width: 100%;
+  background: #0f0f13;
+  border: 1px solid #2a2a35;
+  border-radius: 8px;
+  padding: 0.65rem 0.9rem;
+  color: #e2e2e9;
+  font-size: 0.875rem;
+  font-family: var(--sans);
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.15s;
+}
+.share-input:focus { border-color: #555; }
+.share-textarea { resize: none; }
+
+.share-modal-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.btn-share-confirm {
+  flex: 1;
+  background: #7c3aed;
+  border: none;
+  color: #fff;
+  padding: 0.7rem 1.25rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--sans);
+  transition: opacity 0.15s;
+}
+.btn-share-confirm:hover:not(:disabled) { opacity: 0.88; }
+.btn-share-confirm:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .mtg-main {
+    padding: 1.5rem 1rem;
+  }
+
+  .cards-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+
+  .pack-value-amount {
+    font-size: 1.4rem;
+  }
+}
+
+@media (max-width: 500px) {
+  .mtg-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 1rem;
+  }
+
+  .cards-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .rarity-row {
+    flex-wrap: wrap;
+  }
+
+  .rarity-subtotal {
+    width: 100%;
+    text-align: right;
+  }
+}
